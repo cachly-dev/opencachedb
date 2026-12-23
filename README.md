@@ -21,6 +21,26 @@ Every new event in a modern AI or data stack usually means four separate systems
 | **Crash Recovery (Forced SIGKILL)** | Manual WAL/replica repair | **400 / 400 forced kills, 0 lost batches** | **100% durable** |
 | **Edge / MCU Footprint (Nano)** | — | **152 KB SRAM · 335,801 reads/s** (ESP32-C6) | **0.2 Watt** |
 
+### 2. v0.5 — Parallel WAL Lanes
+
+| Metric | **openCacheDB v0.5** |
+| :--- | :---: |
+| **4 concurrent writers** | **+88 %** |
+| **YCSB-A** | **155,620 ops/s** |
+
+### 3. openCacheDB 100×
+
+| Metric | **openCacheDB 100×** | Gain |
+| :--- | :---: | :---: |
+| **YCSB-A** | **2.38 M ops/s** | **25×** |
+| **Writes** | **10.6 M/s** | **5.4×** |
+| **Crash tests** | **42 crashes, 0 data loss** | **100% durable** |
+
+### 4. Storage-Native Fusion
+
+- **0.85 ms p50** on 100k texts
+- **0 heap allocations**
+
 ---
 
 ## Architecture: Four Systems -> One Engine
