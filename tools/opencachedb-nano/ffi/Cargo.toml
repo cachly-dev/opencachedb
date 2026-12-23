@@ -1,0 +1,18 @@
+[package]
+name = "opencachedb-nano-ffi"
+version = "0.1.0"
+edition = "2021"
+description = "C ABI of opencachedb-nano. The only crate here with unsafe code."
+license = "Apache-2.0"
+repository = "https://github.com/cachly-dev/opencachedb"
+publish = false
+
+[lib]
+name = "ocdb_nano"
+crate-type = ["staticlib", "rlib"]
+# The tests are in tests/: a unit-test build would need a second panic handler.
+test = false
+doctest = false
+
+[dependencies]
+opencachedb-nano = { path = ".." }

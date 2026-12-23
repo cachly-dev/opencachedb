@@ -1,0 +1,171 @@
+{
+    "results": [
+        {
+            "blocks": 31,
+            "decoded": 31,
+            "ms_p50": 36.922835,
+            "ms_p99": 43.499912,
+            "path": "ohne Zone-Maps",
+            "query": "ein Tag",
+            "rows": 16387,
+            "skipped": 0,
+            "sum": 3417015
+        },
+        {
+            "blocks": 31,
+            "decoded": 2,
+            "ms_p50": 2.775789,
+            "ms_p99": 3.48156,
+            "path": "Zone-Maps",
+            "query": "ein Tag",
+            "rows": 16387,
+            "skipped": 29,
+            "sum": 3417015
+        },
+        {
+            "blocks": 31,
+            "decoded": 31,
+            "ms_p50": 36.73002,
+            "ms_p99": 47.60819,
+            "path": "ohne Zone-Maps",
+            "query": "eine Stunde",
+            "rows": 387,
+            "skipped": 0,
+            "sum": 71330
+        },
+        {
+            "blocks": 31,
+            "decoded": 1,
+            "ms_p50": 1.517651,
+            "ms_p99": 2.0000579999999997,
+            "path": "Zone-Maps",
+            "query": "eine Stunde",
+            "rows": 387,
+            "skipped": 30,
+            "sum": 71330
+        },
+        {
+            "blocks": 31,
+            "decoded": 31,
+            "ms_p50": 37.630993000000004,
+            "ms_p99": 42.603251,
+            "path": "ohne Zone-Maps",
+            "query": "alle Zeilen",
+            "rows": 500000,
+            "skipped": 0,
+            "sum": 103920400
+        },
+        {
+            "blocks": 31,
+            "decoded": 31,
+            "ms_p50": 37.540833,
+            "ms_p99": 41.445711,
+            "path": "Zone-Maps",
+            "query": "alle Zeilen",
+            "rows": 500000,
+            "skipped": 0,
+            "sum": 103920400
+        },
+        {
+            "blocks": 31,
+            "decoded": 31,
+            "ms_p50": 38.585325,
+            "ms_p99": 48.656738,
+            "path": "ohne Zone-Maps",
+            "query": "teuerste 0,1 %",
+            "rows": 466,
+            "skipped": 0,
+            "sum": 928525
+        },
+        {
+            "blocks": 31,
+            "decoded": 31,
+            "ms_p50": 38.062135,
+            "ms_p99": 46.656684,
+            "path": "Zone-Maps",
+            "query": "teuerste 0,1 %",
+            "rows": 466,
+            "skipped": 0,
+            "sum": 928525
+        },
+        {
+            "blocks": 31,
+            "decoded": 31,
+            "ms_p50": 38.382434,
+            "ms_p99": 63.965352,
+            "path": "ohne Zone-Maps",
+            "query": "ein Tag, teuerste 1 %",
+            "rows": 157,
+            "skipped": 0,
+            "sum": 305220
+        },
+        {
+            "blocks": 31,
+            "decoded": 2,
+            "ms_p50": 2.94756,
+            "ms_p99": 5.060312,
+            "path": "Zone-Maps",
+            "query": "ein Tag, teuerste 1 %",
+            "rows": 157,
+            "skipped": 29,
+            "sum": 305220
+        },
+        {
+            "blocks": 31,
+            "decoded": 0,
+            "ms_p50": 0.024083999999999998,
+            "ms_p99": 0.055554,
+            "path": "Zone-Maps + Cache",
+            "query": "ein Tag",
+            "rows": 16387,
+            "skipped": 29,
+            "sum": 3417015
+        },
+        {
+            "blocks": 31,
+            "decoded": 0,
+            "ms_p50": 0.004306,
+            "ms_p99": 0.048820999999999996,
+            "path": "Zone-Maps + Cache",
+            "query": "eine Stunde",
+            "rows": 387,
+            "skipped": 30,
+            "sum": 71330
+        },
+        {
+            "blocks": 31,
+            "decoded": 0,
+            "ms_p50": 0.664495,
+            "ms_p99": 0.811816,
+            "path": "Zone-Maps + Cache",
+            "query": "alle Zeilen",
+            "rows": 500000,
+            "skipped": 0,
+            "sum": 103920400
+        },
+        {
+            "blocks": 31,
+            "decoded": 0,
+            "ms_p50": 0.706489,
+            "ms_p99": 0.929472,
+            "path": "Zone-Maps + Cache",
+            "query": "teuerste 0,1 %",
+            "rows": 466,
+            "skipped": 0,
+            "sum": 928525
+        },
+        {
+            "blocks": 31,
+            "decoded": 0,
+            "ms_p50": 0.026855999999999998,
+            "ms_p99": 0.050421,
+            "path": "Zone-Maps + Cache",
+            "query": "ein Tag, teuerste 1 %",
+            "rows": 157,
+            "skipped": 29,
+            "sum": 305220
+        }
+    ],
+    "runs": 200,
+    "tenant_rows": 500000
+}

@@ -1,0 +1,32 @@
+[package]
+name = "opencachedb-x100"
+version = "0.0.1"
+edition = "2021"
+description = "EXPERIMENT: openCacheDB mit einem Thread je Kern, eigenem WAL je Scherbe (io_uring, O_DIRECT) und Filtern auf gepackten Spalten. Ohne das Feature experimental-ocdb-100x ist das Crate leer."
+license = "Apache-2.0"
+repository = "https://github.com/cachly-dev/opencachedb"
+publish = false
+
+[lib]
+name = "opencachedb_x100"
+path = "src/lib.rs"
+
+[features]
+default = []
+# Nur Linux. Auf anderen Systemen bleibt das Crate auch mit dem Feature leer.
+experimental-ocdb-100x = ["dep:crc32c", "dep:io-uring", "dep:libc", "dep:opencachedb-hot", "opencachedb-hot/experimental-ocdb-100x"]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+crc32c = { version = "0.6", optional = true }
+io-uring = { version = "0.7", optional = true }
+libc = { version = "0.2", optional = true }
+opencachedb-hot = { path = "../opencachedb-hot", optional = true }
+
+[dev-dependencies]
+arrow-array = "60"
+libc = "0.2"
+opencachedb-ingest = { path = "../opencachedb-ingest" }
+
+[[example]]
+name = "ocdb-x100-bench"
+required-features = ["experimental-ocdb-100x"]

@@ -1,0 +1,8 @@
+rows=100000 questions=1271 words/doc=124 pool=50 k=20
+ram_mib slab=137.4 (geschätzt 137.4) library=161.2 events_index=6.0
+build_s slab=2.20 library=3.13
+fusion   n=1271 p50=1.031 p95=2.019 p99=2.556 max=6.942 ms  allocs/query=0.0  ndcg@10=0.3290
+library  n=1271 p50=2.571 p95=6.889 p99=9.736 max=16.557 ms  allocs/query=375.3  ndcg@10=0.3290
+fusion stages, mean ms: signatures=0.624 bm25=0.221 ben=0.271
+rows scored exactly, mean: 291; pool proven exact: 97.9 %
+top-20 shared with library: 99.91 %

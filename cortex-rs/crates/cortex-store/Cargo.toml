@@ -1,0 +1,19 @@
+[package]
+name = "cortex-store"
+version = "0.1.0"
+edition = "2021"
+description = "Persistente Zero-Copy-Speicherschicht der Cortex-Engine: ein Verzeichnis pro Mandant, mmap-Slabs fuer Binaer- und int8-Vektoren, bi-temporale Metadaten und inhaltsadressierte Zstd-Nutzlasten in redb."
+license = "Apache-2.0"
+repository = "https://github.com/cachly-dev/opencachedb"
+publish = false
+
+[lib]
+name = "cortex_store"
+path = "src/lib.rs"
+
+# Alle Abhaengigkeiten MIT oder Apache-2.0, reines Rust (kein C-Compiler noetig).
+[dependencies]
+memmap2 = "0.9"
+redb = "5"
+ruzstd = { version = "0.9", default-features = false, features = ["std"] }
+sha2 = "0.11"

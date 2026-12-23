@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["crates/cortex-store", "crates/cortex-index", "crates/cortex-ben", "crates/cortex-ltr", "crates/opencachedb-ingest", "crates/opencachedb-hot", "crates/opencachedb-x100"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = false

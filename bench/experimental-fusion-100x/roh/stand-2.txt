@@ -1,0 +1,22 @@
+SHORT=1024
+rows=100000 questions=1271 words/doc=124 pool=50 k=20
+ram_mib slab=108.7 (geschätzt 108.7) library=161.2 events_index=6.0
+build_s slab=1.58 library=3.16
+fusion   n=1271 p50=3.525 p95=4.671 p99=5.236 max=7.090 ms  allocs/query=0.0  ndcg@10=0.3122
+library  n=1271 p50=2.565 p95=6.924 p99=9.263 max=16.373 ms  allocs/query=375.3  ndcg@10=0.3290
+ipc      n=1271 p50=3.926 p95=8.859 p99=11.470 max=20.274 ms  allocs/query=1504.1  ndcg@10=0.3229
+fusion stages, mean ms: signatures=0.539 bm25=1.626 ben=1.279
+rows scored exactly, mean: 1112; pool proven exact: 5.0 %
+top-20 shared with library: 74.89 %
+
+SHORT=4096
+rows=100000 questions=1271 words/doc=124 pool=50 k=20
+ram_mib slab=108.7 (geschätzt 108.7) library=161.2 events_index=6.0
+build_s slab=1.57 library=3.14
+fusion   n=1271 p50=6.805 p95=8.799 p99=9.658 max=10.826 ms  allocs/query=0.0  ndcg@10=0.3287
+library  n=1271 p50=2.617 p95=6.878 p99=9.115 max=16.111 ms  allocs/query=375.3  ndcg@10=0.3290
+ipc      n=1271 p50=4.003 p95=8.966 p99=11.453 max=20.330 ms  allocs/query=1504.1  ndcg@10=0.3229
+fusion stages, mean ms: signatures=0.638 bm25=4.556 ben=1.189
+rows scored exactly, mean: 3606; pool proven exact: 41.4 %
+top-20 shared with library: 96.65 %
+

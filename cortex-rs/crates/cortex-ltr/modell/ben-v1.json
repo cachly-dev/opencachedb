@@ -1,0 +1,151 @@
+{
+  "name": "ben-v1",
+  "datei": "ben-v1.txt",
+  "sha256": "6da208c1aeaaa1cce81ef736516635d481c1e5cc0b1424aa2c54a2d2b1ac10ca",
+  "format": "cortex-ltr-bilinear 1: Kopfzeile, dann je Zeile das Bitmuster einer f32 (Mittel, 1/Streuung, Gewichte)",
+  "merkmale": "32 aus FEATURES, danach die ersten 5 aus FUSION; ohne Encoder",
+  "gewichte": 333,
+  "training": {
+    "fragen": {
+      "SciFact": 350,
+      "FiQA": 650,
+      "CoSQA": 649,
+      "NFCorpus": 300
+    },
+    "split": "nur train; Fragen, die wortgleich in einem test-Split stehen, sind entfernt",
+    "ausgeschlossen": [
+      "alle test- und dev-Splits",
+      "LoCoMo, LongMemEval und BEAM (haben keinen Trainingsteil)",
+      "Texte und Fragen mit \"django\" (bench/swebench-4arm misst auf Django)"
+    ],
+    "parameter": "BilinearParams::default(), nichts an den Testdaten eingestellt",
+    "konstant_gesetzt": [
+      "bm25_per_idf"
+    ],
+    "quellen": [
+      {
+        "datensatz": "BeIR/scifact",
+        "revision": "b3b5335604bf5ee3c4447671af975ea25143d4f5",
+        "datei": "corpus/corpus-00000-of-00001.parquet",
+        "sha256": "243324b35f03d82bd6d98a5f575966876e86cad7ce16e5333a35b1b793dc4f45"
+      },
+      {
+        "datensatz": "BeIR/scifact",
+        "revision": "b3b5335604bf5ee3c4447671af975ea25143d4f5",
+        "datei": "queries/queries-00000-of-00001.parquet",
+        "sha256": "1c37956c5dc8b810b60302323c24d1a9e79e26411ba8f5ad9d0888642e2a9034"
+      },
+      {
+        "datensatz": "BeIR/scifact-qrels",
+        "revision": "2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029",
+        "datei": "train.tsv",
+        "sha256": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d"
+      },
+      {
+        "datensatz": "BeIR/fiqa",
+        "revision": "979c07a7cb5ccc6ca009792241fa1250b98055dd",
+        "datei": "corpus/corpus-00000-of-00001.parquet",
+        "sha256": "b36bb07dab3bfad488190818828e749a52faf5ba391c1d51dac8b06064576f99"
+      },
+      {
+        "datensatz": "BeIR/fiqa",
+        "revision": "979c07a7cb5ccc6ca009792241fa1250b98055dd",
+        "datei": "queries/queries-00000-of-00001.parquet",
+        "sha256": "e9b3863724ffd538d8efff19684ef8ae495bdbddd96b35e81bdc39e3e22860d6"
+      },
+      {
+        "datensatz": "BeIR/fiqa-qrels",
+        "revision": "252958f2d646e22cab6d0c72dd3f0d5de6d0655a",
+        "datei": "train.tsv",
+        "sha256": "e46a99529aa61b12e086a5c057e4e0ecaeda9502e53d5fe855efce778f1ec59a"
+      },
+      {
+        "datensatz": "CoIR-Retrieval/cosqa",
+        "revision": "0846fa3b963a21bead36e9fab61451fc83b777a6",
+        "datei": "corpus/corpus-00000-of-00001.parquet",
+        "sha256": "ae1ad54bfe4fdb73f203b9b85b400be8dbc5d84db2ca1bfa8fd9866f8d13980b"
+      },
+      {
+        "datensatz": "CoIR-Retrieval/cosqa",
+        "revision": "0846fa3b963a21bead36e9fab61451fc83b777a6",
+        "datei": "queries/queries-00000-of-00001.parquet",
+        "sha256": "052b54069b0553ea89e61a15bdce26f35265adeec337c0d9b7e30c2d4d1e1d30"
+      },
+      {
+        "datensatz": "CoIR-Retrieval/cosqa",
+        "revision": "0846fa3b963a21bead36e9fab61451fc83b777a6",
+        "datei": "data/train-00000-of-00001.parquet",
+        "sha256": "0565c6779ce3fe10c4f66a8fd258b5ca6b4124c511081a611331884624c3f475"
+      },
+      {
+        "datensatz": "mteb/nfcorpus",
+        "revision": "52ac3f19d3449632d9f00aab0ad34a110fc03816",
+        "datei": "corpus.jsonl",
+        "sha256": "ee3db77bc2183e66b9c114e6eca4adf44de381705b1f8c94de8efdd232f0c4ff"
+      },
+      {
+        "datensatz": "mteb/nfcorpus",
+        "revision": "52ac3f19d3449632d9f00aab0ad34a110fc03816",
+        "datei": "queries.jsonl",
+        "sha256": "1b893f53f3f62e8f2949a6db619a9cb058e8d97901a5010e108e60c4ef5fd924"
+      },
+      {
+        "datensatz": "mteb/nfcorpus",
+        "revision": "52ac3f19d3449632d9f00aab0ad34a110fc03816",
+        "datei": "qrels/train.tsv",
+        "sha256": "6336b80f9bffc4f063f3aa450047ad35c0b7c534efe4a6ba35e16dbace047f6a"
+      }
+    ]
+  },
+  "messung": {
+    "datum": "2026-12-22",
+    "pool": "BM25+ Top 50, bei LoCoMo plus Nachbarn",
+    "mass": "nDCG@10 in Prozent",
+    "einmal_gemessen": true,
+    "ergebnis": [
+      {
+        "datensatz": "SciFact",
+        "fragen": 200,
+        "ndcg10_bm25": 65.1,
+        "ndcg10_ben": 68.9,
+        "differenz_95": "+3.9 [+1.8; +6.0]"
+      },
+      {
+        "datensatz": "FiQA",
+        "fragen": 200,
+        "ndcg10_bm25": 23.4,
+        "ndcg10_ben": 25.6,
+        "differenz_95": "+2.2 [+0.6; +3.9]"
+      },
+      {
+        "datensatz": "CoSQA",
+        "fragen": 200,
+        "ndcg10_bm25": 33.4,
+        "ndcg10_ben": 39.1,
+        "differenz_95": "+5.8 [+3.4; +8.2]"
+      },
+      {
+        "datensatz": "NFCorpus",
+        "fragen": 200,
+        "ndcg10_bm25": 30.6,
+        "ndcg10_ben": 30.7,
+        "differenz_95": "+0.0 [-1.2; +1.2]"
+      },
+      {
+        "datensatz": "LoCoMo",
+        "fragen": 400,
+        "ndcg10_bm25": 39.5,
+        "ndcg10_ben": 45.1,
+        "differenz_95": "+5.6 [+3.5; +8.0]"
+      }
+    ]
+  },
+  "grenzen": [
+    "Auf Lektionen aus Programmierarbeit und auf SWE-bench nicht gemessen.",
+    "Gelernt auf BM25+-Punkten; andere Abrufschichten verteilen ihre Punkte anders.",
+    "Nur englische Daten, Rolle, Sprecher und Sitzung kamen im Training nicht vor.",
+    "Dokumente sind in BEIR fuer Training und Test dieselbe Sammlung; getrennt sind die Fragen und ihre Urteile.",
+    "Lizenz der Quellen vor kommerzieller Auslieferung pruefen: BeIR und mteb nennen cc-by-sa-4.0 bzw. eigene Angaben, CoIR-Retrieval/cosqa nennt keine."
+  ],
+  "nachbauen": "realbench/scripts/ben_v1.sh <ordner>"
+}

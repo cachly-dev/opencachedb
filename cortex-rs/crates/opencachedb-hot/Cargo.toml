@@ -1,0 +1,41 @@
+[package]
+name = "opencachedb-hot"
+version = "0.2.0"
+edition = "2021"
+description = "openCacheDB: Einzelzugriff, Upsert und Tombstone je (tenant_id, record_id) ueber einen In-Memory-Index, mit WAL und Verdichtung nach Parquet."
+license = "Apache-2.0"
+repository = "https://github.com/cachly-dev/opencachedb"
+publish = false
+
+[lib]
+name = "opencachedb_hot"
+path = "src/lib.rs"
+
+# Opt-in wie opencachedb-ingest: cortex-rsd haengt hiervon nicht ab.
+[dependencies]
+arrow-array = "60"
+arrow-schema = "60"
+cortex-ltr = { path = "../cortex-ltr", optional = true }
+crc32fast = "1"
+hashbrown = { version = "0.17", default-features = false }
+opencachedb-ingest = { path = "../opencachedb-ingest" }
+parquet = { version = "60", default-features = false, features = ["arrow", "snap"] }
+
+[features]
+# Versuch, im Standard aus: Suchen und Ordnen (Ben v1) im Speicher selbst, siehe bench/experimental-fusion-100x/REPORT.md.
+experimental-storage-native-rerank = ["dep:cortex-ltr", "cortex-ltr/experimental-storage-native-rerank"]
+# Gibt die Zeilenkodierung für das Experiment opencachedb-x100 frei. Ändert am Verhalten nichts.
+experimental-ocdb-100x = []
+
+# Versuch, im Standard aus: nur der Test `physics` (Klick-Gedaechtnis ueberlebt einen Neustart), siehe
+# bench/experimental-ben-physics/REPORT.md. Aendert am Verhalten nichts.
+experimental-ben-physics = ["dep:cortex-ltr", "cortex-ltr/experimental-ben-physics"]
+
+[dev-dependencies]
+cortex-index = { path = "../cortex-index" }
+proptest = { version = "1", default-features = false, features = ["std"] }
+serde_json = "1"
+
+[[example]]
+name = "fusion_bench"
+required-features = ["experimental-storage-native-rerank"]

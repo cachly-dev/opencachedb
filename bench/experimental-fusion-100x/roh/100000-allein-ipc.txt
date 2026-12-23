@@ -1,0 +1,5 @@
+rows=100000 questions=1271 words/doc=124 pool=50 k=20
+ram_mib slab=137.4 (geschätzt 137.5) library=161.1 events_index=6.0
+tenant of 1: 137 KiB  tenant of 100: 3248 KiB  tenant of 1000: 5843 KiB  
+build_s slab=2.11 library=3.20
+ipc      n=2542 p50=4.410 p95=9.933 p99=12.625 max=20.670 ms  allocs/query=1504.1  ndcg@10=0.0000

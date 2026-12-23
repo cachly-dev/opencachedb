@@ -1,0 +1,18 @@
+rows=10000 questions=1271 words/doc=139 pool=50 k=20
+ram_mib slab=14.0 (geschätzt 14.0) library=21.5 events_index=0.6
+build_s slab=0.17 library=0.35
+fusion   n=1271 p50=2.358 p95=4.099 p99=4.648 max=6.303 ms  allocs/query=0.0  ndcg@10=0.3423
+library  n=1271 p50=1.421 p95=2.850 p99=3.464 max=5.387 ms  allocs/query=331.4  ndcg@10=0.3418
+ipc      n=1271 p50=2.918 p95=5.001 p99=6.042 max=9.168 ms  allocs/query=1410.4  ndcg@10=0.3307
+fusion stages, mean ms: signatures=0.661 bm25=0.633 ben=1.012
+top-20 shared with library: 91.85 %
+
+rows=100000 questions=1271 words/doc=124 pool=50 k=20
+ram_mib slab=107.8 (geschätzt 107.8) library=161.2 events_index=6.0
+build_s slab=1.61 library=3.09
+fusion   n=1271 p50=9.319 p95=16.830 p99=20.231 max=27.634 ms  allocs/query=0.0  ndcg@10=0.3040
+library  n=1271 p50=2.530 p95=6.761 p99=9.044 max=15.914 ms  allocs/query=375.3  ndcg@10=0.3290
+ipc      n=1271 p50=3.965 p95=8.783 p99=11.455 max=20.638 ms  allocs/query=1504.1  ndcg@10=0.3229
+fusion stages, mean ms: signatures=6.866 bm25=1.204 ben=1.269
+top-20 shared with library: 72.46 %
+

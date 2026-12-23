@@ -1,0 +1,25 @@
+{"run":"build","rows":5000000,"ms":570,"bytes_per_row":4.93,"level":"Avx512"}
+{"run":"sum, no filter","rows_hit":5000000,"ingest_ms":3.713,"scalar_ms":6.727,"avx2_ms":1.518,"best_ms":0.897}
+{"run":"time 10 %","rows_hit":500000,"ingest_ms":0.224,"scalar_ms":0.574,"avx2_ms":0.124,"best_ms":0.086}
+{"run":"cost >= 900, 9 % of rows","rows_hit":449464,"ingest_ms":54.896,"scalar_ms":8.443,"avx2_ms":2.252,"best_ms":1.471}
+{"run":"time 50 % and cost >= 500","rows_hit":1124642,"ingest_ms":66.089,"scalar_ms":3.897,"avx2_ms":1.138,"best_ms":0.772}
+{"run":"build","rows":5000000,"ms":485,"bytes_per_row":4.93,"level":"Avx512"}
+{"run":"sum, no filter","rows_hit":5000000,"ingest_ms":3.977,"scalar_ms":6.795,"avx2_ms":1.439,"best_ms":0.908}
+{"run":"time 10 %","rows_hit":500000,"ingest_ms":0.213,"scalar_ms":0.575,"avx2_ms":0.121,"best_ms":0.083}
+{"run":"cost >= 900, 9 % of rows","rows_hit":449464,"ingest_ms":58.294,"scalar_ms":8.419,"avx2_ms":2.299,"best_ms":1.572}
+{"run":"time 50 % and cost >= 500","rows_hit":1124642,"ingest_ms":71.564,"scalar_ms":6.654,"avx2_ms":1.215,"best_ms":0.798}
+{"run":"build","rows":5000000,"ms":585,"bytes_per_row":4.93,"level":"Avx512"}
+{"run":"sum, no filter","rows_hit":5000000,"ingest_ms":4.968,"scalar_ms":6.968,"avx2_ms":1.435,"best_ms":0.903}
+{"run":"time 10 %","rows_hit":500000,"ingest_ms":0.245,"scalar_ms":0.606,"avx2_ms":0.123,"best_ms":0.087}
+{"run":"cost >= 900, 9 % of rows","rows_hit":449464,"ingest_ms":52.409,"scalar_ms":8.647,"avx2_ms":2.629,"best_ms":1.535}
+{"run":"time 50 % and cost >= 500","rows_hit":1124642,"ingest_ms":75.014,"scalar_ms":4.241,"avx2_ms":1.176,"best_ms":0.879}
+{"run":"build","rows":5000000,"ms":553,"bytes_per_row":4.93,"level":"Avx512"}
+{"run":"sum, no filter","rows_hit":5000000,"ingest_ms":5.364,"scalar_ms":7.154,"avx2_ms":1.544,"best_ms":1.324}
+{"run":"time 10 %","rows_hit":500000,"ingest_ms":0.235,"scalar_ms":0.628,"avx2_ms":0.129,"best_ms":0.088}
+{"run":"cost >= 900, 9 % of rows","rows_hit":449464,"ingest_ms":56.422,"scalar_ms":10.678,"avx2_ms":3.098,"best_ms":1.915}
+{"run":"time 50 % and cost >= 500","rows_hit":1124642,"ingest_ms":79.019,"scalar_ms":4.693,"avx2_ms":1.357,"best_ms":0.921}
+{"run":"build","rows":5000000,"ms":590,"bytes_per_row":4.93,"level":"Avx512"}
+{"run":"sum, no filter","rows_hit":5000000,"ingest_ms":4.467,"scalar_ms":6.972,"avx2_ms":2.386,"best_ms":1.126}
+{"run":"time 10 %","rows_hit":500000,"ingest_ms":0.272,"scalar_ms":0.633,"avx2_ms":0.125,"best_ms":0.088}
+{"run":"cost >= 900, 9 % of rows","rows_hit":449464,"ingest_ms":56.360,"scalar_ms":8.825,"avx2_ms":2.586,"best_ms":1.603}
+{"run":"time 50 % and cost >= 500","rows_hit":1124642,"ingest_ms":71.892,"scalar_ms":4.671,"avx2_ms":1.253,"best_ms":0.841}

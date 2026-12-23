@@ -1,0 +1,15 @@
+[package]
+name = "cortex-ben"
+version = "0.1.0"
+edition = "2021"
+description = "Forschungsprototyp: nicht-euklidische CPU-Reranking-Merkmale (Lorentz-Kegel, zeitgeschnittene max-plus-Pfade, lokale Sliced-Wasserstein, Lévy-Ordnungskern, submodulare Belegauswahl) mit Ablations- und Widerlegungstests"
+license = "Apache-2.0"
+repository = "https://github.com/cachly-dev/opencachedb"
+publish = false
+
+[lib]
+name = "cortex_ben"
+path = "src/lib.rs"
+
+# Absichtlich leer: kein C, kein fremder Code.
+[dependencies]

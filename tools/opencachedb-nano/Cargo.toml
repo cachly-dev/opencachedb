@@ -1,0 +1,23 @@
+[workspace]
+members = [".", "ffi", "wasm"]
+resolver = "2"
+
+[package]
+name = "opencachedb-nano"
+version = "0.1.0"
+edition = "2021"
+description = "openCacheDB hot index with CRC32C WAL and the Ben reranker for microcontrollers: no_std, no heap, under 200 KB SRAM."
+license = "Apache-2.0"
+repository = "https://github.com/cachly-dev/opencachedb"
+publish = false
+
+[dependencies]
+# sqrt, ln, exp and tanh: core has none of them without std.
+libm = { version = "0.2", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false

@@ -1,0 +1,33 @@
+[package]
+name = "opencachedb-ingest"
+version = "0.2.0"
+edition = "2021"
+description = "openCacheDB: usage_events mit Group-Commit-WAL, Hot-Tier im Speicher und Verdichtung zu sortierten Parquet-Dateien, ein Verzeichnis je Mandant."
+license = "Apache-2.0"
+repository = "https://github.com/cachly-dev/opencachedb"
+publish = false
+
+[lib]
+name = "opencachedb_ingest"
+path = "src/lib.rs"
+
+# Im Daemon nur mit CORTEX_OCDB_DIR und CORTEX_OCDB_EVENTS=1 benutzt (cortex-engine, Modul ocdb).
+# zstd braucht einen C-Compiler; den verlangen die tree-sitter-Grammatiken im Workspace ohnehin.
+[dependencies]
+arc-swap = "1.9"
+arrow-array = "60"
+arrow-buffer = "60"
+arrow-ipc = "60"
+arrow-schema = "60"
+arrow-select = "60"
+cortex-store = { path = "../cortex-store" }
+# CRC32C fuer alles Neue, CRC-32/IEEE nur noch zum Lesen von Segmenten der Fassung 1.
+crc32c = "0.6"
+crc32fast = "1.5"
+crossbeam-channel = "0.5"
+parquet = { version = "60", default-features = false, features = ["arrow", "snap", "zstd"] }
+
+[dev-dependencies]
+proptest = { version = "1", default-features = false, features = ["std"] }
+arrow-select = "60"
+serde_json = "1"

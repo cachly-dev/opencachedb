@@ -1,0 +1,10 @@
+rows=100000 questions=1271 words/doc=124 pool=50 k=20
+ram_mib slab=137.4 (geschätzt 137.5) library=161.1 events_index=6.0
+tenant of 1: 137 KiB  tenant of 100: 3248 KiB  tenant of 1000: 5843 KiB  
+build_s slab=2.25 library=3.23
+fusion   n=1271 p50=1.051 p95=2.470 p99=3.260 max=4.752 ms  allocs/query=0.0  ndcg@10=0.3290
+library  n=1271 p50=2.664 p95=7.301 p99=9.558 max=15.910 ms  allocs/query=375.3  ndcg@10=0.3290
+ipc      n=1271 p50=4.420 p95=9.451 p99=12.244 max=18.471 ms  allocs/query=1504.1  ndcg@10=0.3229
+fusion stages, mean ms: signatures=0.411 bm25=0.514 ben=0.292
+rows scored exactly, mean: 493; pool proven exact: 99.76 %
+top-20 shared with library: 99.98 %

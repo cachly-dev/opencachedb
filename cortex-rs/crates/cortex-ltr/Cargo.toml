@@ -1,0 +1,22 @@
+[package]
+name = "cortex-ltr"
+version = "0.1.0"
+edition = "2021"
+description = "Reranking ohne Transformer: 32 strukturelle/lexikalische Merkmale, eigener LambdaMART (Training + Inferenz) und submodulare Auswahl unter Byte-Budget."
+license = "Apache-2.0"
+repository = "https://github.com/cachly-dev/opencachedb"
+publish = false
+
+# Absichtlich ohne fremde Abhaengigkeiten: gleiche Eingabe, bitgleiche Ausgabe.
+[dependencies]
+cortex-ben = { path = "../cortex-ben" }
+
+[features]
+# Versuch, im Standard aus: Ben v1 direkt auf Wortnummern, die ein Speicher haelt (`stored`).
+experimental-storage-native-rerank = []
+# Versuch, im Standard aus: Hadamard-Drehung mit 2 Bit je Dimension und ein kNN-Gedaechtnis aus Klicks (`physics`).
+# Messung und Urteil: bench/experimental-ben-physics/REPORT.md
+experimental-ben-physics = []
+
+[dev-dependencies]
+proptest = { version = "1", default-features = false, features = ["std"] }

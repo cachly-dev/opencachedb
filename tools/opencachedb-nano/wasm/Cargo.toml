@@ -1,0 +1,18 @@
+[package]
+name = "opencachedb-nano-wasm"
+version = "0.1.0"
+edition = "2021"
+description = "Ben Nano and openCacheDB Nano for a web page: the same core as on the watch, behind a small WebAssembly interface."
+license = "Apache-2.0"
+repository = "https://github.com/cachly-dev/opencachedb"
+publish = false
+
+[lib]
+name = "ben_npc"
+crate-type = ["cdylib", "rlib"]
+# As in ffi/: a unit-test build would need a second panic handler. The page's own tests call the compiled module.
+test = false
+doctest = false
+
+[dependencies]
+opencachedb-nano = { path = ".." }

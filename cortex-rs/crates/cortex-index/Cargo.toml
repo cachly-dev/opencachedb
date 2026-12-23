@@ -1,0 +1,12 @@
+[package]
+name = "cortex-index"
+version = "0.1.0"
+edition = "2021"
+description = "cortex-rs Rechenkern: BM25+ mit Block-Max WAND, Zwei-Stufen-Vektorsuche (1-Bit + int8), CSR-Graph, Xor-/Bloom-Filter"
+license = "Apache-2.0"
+repository = "https://github.com/cachly-dev/opencachedb"
+publish = false
+
+# Absichtlich ohne Abhaengigkeiten: SIMD ueber std::arch, Zufall und Hash selbst.
+# Der Crate rechnet nur auf Slices; Speicherung und Persistenz liegen in cortex-store.
+[dependencies]

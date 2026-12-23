@@ -1,0 +1,29 @@
+[package]
+name = "ocdb-native"
+version = "0.0.0"
+edition = "2021"
+description = "One load generator for all systems in bench/point.py, each through its fastest native client."
+license = "Apache-2.0"
+repository = "https://github.com/cachly-dev/opencachedb"
+publish = false
+
+# A workspace of its own: RocksDB takes minutes to compile, and neither cortex-rs nor its CI should pay for that.
+[workspace]
+
+[dependencies]
+arrow-array = "60"
+duckdb = { version = "1.20001.0", features = ["appender-arrow"] }  # Downloads the official release library.
+hashbrown = "0.17"
+memchr = "2"
+opencachedb-hot = { path = "../../../../cortex-rs/crates/opencachedb-hot" }
+opencachedb-ingest = { path = "../../../../cortex-rs/crates/opencachedb-ingest" }
+parquet = { version = "60", default-features = false, features = ["arrow", "snap"] }
+postgres = "0.19.15"
+redis = { version = "1.8.5", default-features = false }
+rocksdb = { version = "0.25.0", default-features = false, features = ["lz4", "bindgen-runtime"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
