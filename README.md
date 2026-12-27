@@ -41,6 +41,43 @@ Every new event in a modern AI or data stack usually means four separate systems
 - **0.85 ms p50** on 100k texts
 - **0 heap allocations**
 
+### 5. GPU Vector Search — RTX 4080 SUPER vs. Xeon E5-2697 v4 (26–27 Dec 2026)
+
+Vector-search results from the research build, measured against one **NVIDIA RTX 4080 SUPER** and an **Intel Xeon E5-2697 v4 from 2016 (22 threads, AVX2, no AVX-512)**. The throughput and storage comparison against other databases is in sections 1 to 4.
+
+**Stage 1 — 1-bit search, 1,000,000 vectors (p50 per question):**
+
+| Setting | CPU | GPU | Result |
+| :--- | ---: | ---: | :--- |
+| **1,000 tenants** | **10.7 µs** | 34.5 µs | **CPU 3.2× faster** |
+| 1 tenant, 22 CPU cores | 1,754 µs | **266.6 µs** | GPU 6.6× faster (760× faster than a CPU f32 scan at 202.8 ms) |
+| 1 tenant, 1 CPU core | 6,536 µs | **266.6 µs** | GPU 24.5× faster |
+| 10,000,000 vectors, 1 tenant, 22 CPU cores | 13,375 µs | **1,204 µs** | GPU 11.1× faster |
+
+- **Columnar analytics, 6 queries:** GPU **2.434 ms** vs. openCacheDB on CPU 40.887 ms (**16.8×**), DuckDB 2.0.1 on CPU 99.082 ms and cuDF 88.198 ms. openCacheDB, DuckDB and cuDF give the same answers.
+- **GPU answers equal the Rust answers:** 0 deviations in 100 rounds (69,600 questions).
+- **Memory per vector:** 60.8 bytes at 1 bit (1/25.3 of f32), 111.2 bytes at 2 bit (1/13.8 of f32).
+- **Hybrid router:** within 1.03× to 1.04× of the better path. Overhead 86 to 616 ns per call.
+- **Hardware note:** The GPU wins above were measured against a CPU **without AVX-512**.
+
+**Stage 4 — 3 full passes, 1,000 tenants, Recall@10 level 0.99 (`nq` queries, fastest pass per cell):**
+
+| Arm | Recall@10 | 1 query p50 | 512 at once | Energy / query |
+| :--- | ---: | ---: | ---: | ---: |
+| openCacheDB 1-bit + f32 re-rank, CPU | 0.9960 | **31.3 µs** | 236,790 /s | – |
+| openCacheDB 1-bit + f32 re-rank, GPU | 0.9960 | 41.0 µs | **1,063,061 /s** | **0.165 mJ** |
+| FAISS GPU Flat (best FAISS arm) | 1.0000 | 94.1 µs | 9,006 /s | 5.674 mJ |
+| FAISS GPU IVF-Flat | 1.0000 | 153.8 µs | 6,474 /s | 8.125 mJ |
+| RAPIDS cuVS CAGRA | 0.9997 | 758.0 µs | 1,572 /s | 27.665 mJ |
+
+- **GPU 1-bit vs. CAGRA:** 18.5× lower latency, 676× higher throughput, 168× less energy per query.
+- **GPU 1-bit vs. best FAISS arm:** 2.3× lower latency, 118× higher throughput, 34× less energy per query.
+- **1 tenant (`nq`):** GPU 96.9 µs vs. CAGRA 830.2 µs and FAISS IVF-Flat 969.6 µs. With 512 questions at once the GPU is 11.0× the CPU.
+- **Answer check:** 0 deviating answers in 16 of 16 settings.
+- **Undecided:** One question at 1,000 tenants and Recall@10 0.99 (CPU 31.3 µs, GPU 41.0 µs incl. launch, 32.8 µs compute only). Only 1 of 3 passes put the CPU ahead.
+
+Method, all tables and limits: **[memory-wall-benchmark / Stage 4](https://github.com/cachly-dev/memory-wall-benchmark/blob/main/STAGE4_CPU_VS_GPU_2026_12_27.md)**.
+
 ---
 
 ## Architecture: Four Systems -> One Engine
