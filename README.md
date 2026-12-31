@@ -78,6 +78,28 @@ Vector-search results from the research build, measured against one **NVIDIA RTX
 
 Method, all tables and limits: **[memory-wall-benchmark / Stage 4](https://github.com/cachly-dev/memory-wall-benchmark/blob/main/STAGE4_CPU_VS_GPU_2026_12_27.md)**.
 
+### 6. Columnar Analytics (79 ms vs. DuckDB 307 ms)
+
+Verified across 10 ClickBench queries on 5M real rows (4 CPU cores, identical answers verified against DuckDB 2.0.1):
+
+| Metric (10 ClickBench Queries, 5M Rows) | **openCacheDB Analytics** | **DuckDB 2.0.1** | Advantage |
+| :--- | :---: | :---: | :--- |
+| **Warm (1 GiB cache)** | **79 ms** | 307 ms | **3.89× faster** |
+| **Default cache (64 MiB)** | **212 ms** | 5,626 ms (baseline) | **26.5× faster** |
+| **Pure Arithmetic (8 queries)** | **13.7 ms** | 39.6 ms | **2.89× faster (0 slower)** |
+| **CPU Time / Peak RAM** | **0.29 s · 353 MiB** | 1.18 s · 465 MiB | **4.07× less CPU · 24 % less RAM** |
+
+### 7. Per-Tenant Relational SQL & 5-Database Ingest Comparison
+
+Per-tenant relational SQL (`JOINs`, `GROUP BY`, window functions, immediate read-after-write) unified inside the same Rust engine:
+
+| Workload | **openCacheDB** | Competitor Baselines | Advantage |
+| :--- | :---: | :--- | :--- |
+| **100-Row Write + Read @ 5M Rows** | **0.34 ms** | DuckDB 3.3 ms · DataFusion 18 ms · SQLite 55 ms | **9.7× to 162× faster** |
+| **Simple SQL Aggregates (5M Rows)** | **5.5×–5.7× vs DuckDB** | DuckDB 2.0.1 | **5.5×–5.7× faster** |
+| **5M-Row Ingest Throughput (5-DB Suite)** | **5.23M rows/s** (`0.52 ms` commit p50) | Valkey 0.26M · Redis 0.28M · Postgres 0.65M · DuckDB 0.78M | **6.7× to 20× faster** |
+| **5M-Row Disk / Peak RAM** | **22.6 MB Disk · 299 MiB RAM** | Postgres 810 MB · Redis/Valkey 513 MB / 1,244 MiB · DuckDB 95 MB | **35.8× smaller than Postgres** |
+
 ---
 
 ## Architecture: Four Systems -> One Engine
